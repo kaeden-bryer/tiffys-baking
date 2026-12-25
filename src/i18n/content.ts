@@ -8,7 +8,15 @@ export const INSTAGRAM_HANDLE = '@tiffys.baking';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597627196707';
 export const FACEBOOK_HANDLE = "Tiffy's Baking";
 
+export const PICKUP_ADDRESS = '28111 W 10 Mile Rd, Farmington Hills, MI 48336';
+export const PICKUP_MAP_URL =
+  'https://www.google.com/maps/search/?api=1&query=' +
+  encodeURIComponent(`Chinese Bible Church, ${PICKUP_ADDRESS}`);
+
 export type Lang = 'en' | 'zh';
+
+/** A pickup/delivery/payment detail. `link` turns `linkText` into a link. */
+type InfoBlock = { title: string; body: string; linkText?: string; link?: string };
 
 const en = {
   htmlLang: 'en',
@@ -43,7 +51,7 @@ const en = {
     // PLACEHOLDER: replace with Tiffy's own words.
     eyebrow: "About Tiffy's",
     title: 'Baked from scratch, made less sweet, finished by hand.',
-    body: 'A small home bakery in Dearborn, making cakes for the days worth celebrating.',
+    body: 'Delicious custom handmade Chinese-styled cakes based in Dearborn.',
     signature: '— Tiffy',
     imageAlt: 'Birthday cake with figs, strawberries and blackberries and a lit candle',
   },
@@ -91,7 +99,7 @@ const en = {
       { title: 'Sponge', body: 'Original, black tea, green tea or chocolate' },
       { title: 'Filling', body: 'Choose 1–2 (special fruit +$10–$15)' },
       { title: 'Color & sweetness', body: 'Cream color; light, less sweet or regular' },
-      { title: 'Pickup or delivery', body: 'Free Sunday pickup, or delivery (see below)' },
+      { title: 'Pickup or delivery', body: 'Free Sunday pickup at church, or delivery (see below)' },
       { title: 'Date', body: 'Your target date, 5–7 days out' },
       { title: 'Occasion', body: "Birthday, baby's one-month, holiday, other" },
       { title: 'Special notes', body: 'Message on cake, topper, allergies' },
@@ -113,10 +121,12 @@ const en = {
   contact: {
     title: 'Pickup, Delivery & Payment',
     textOnly: 'Text only, please. For a phone call, text us your number and we will call you back.',
-    blocks: [
+    blocks: <InfoBlock[]>[
       {
         title: 'Pickup',
-        body: 'Free Sunday pickup in Dearborn. Exact spot shared when you order.',
+        body: 'Free pickup on Sundays at 12:30 pm at Chinese Bible Church (中華聖經教會).',
+        linkText: PICKUP_ADDRESS,
+        link: PICKUP_MAP_URL,
       },
       {
         title: 'Delivery',
@@ -133,7 +143,7 @@ const en = {
     ],
   },
   footer: {
-    tagline: 'Every cake is handmade to celebrate your special day.',
+    tagline: 'Made with love by Kaeden Bryer❤️',
     area: 'Dearborn & Metro Detroit',
     textLabel: 'Text',
     rights: "Tiffy's Baking",
@@ -217,7 +227,7 @@ const zh: Content = {
       { title: '蛋糕胚口味', body: '原味、紅茶、綠茶、巧克力' },
       { title: '夾餡口味', body: '任選 1–2 種（特殊水果 +$10–$15）' },
       { title: '顏色與甜度', body: '顏色；微糖、減糖、正常甜' },
-      { title: '取貨方式', body: '週日免費取貨，或外送（見下方）' },
+      { title: '取貨方式', body: '週日教會免費取貨，或外送（見下方）' },
       { title: '預計日期', body: '提前 5–7 天確認檔期' },
       { title: '慶祝場合', body: '生日、寶寶滿月、節慶、其他' },
       { title: '特別附註', body: '蛋糕上寫的字、插牌、過敏等' },
@@ -240,14 +250,19 @@ const zh: Content = {
     title: '取貨、外送與付款',
     textOnly: '僅接受簡訊，不接聽來電。如需電話溝通，請先簡訊說明並留號碼，我們會主動回電。',
     blocks: [
-      { title: '取貨', body: '週日 Dearborn 免費取貨，詳細地點於預約時告知。' },
+      {
+        title: '取貨',
+        body: '週日 12:30 於中華聖經教會（Chinese Bible Church）免費取貨。',
+        linkText: PICKUP_ADDRESS,
+        link: PICKUP_MAP_URL,
+      },
       { title: '外送', body: '2 英里內免費 · 2–5 英里 $6 · 5–8 英里 $10' },
       { title: '付款', body: `Zelle 轉帳至 ${PHONE_DISPLAY}，收到付款後正式排單製作。` },
       { title: '改期與退款', body: '提前 4 天可改期一次；4 天內恕不退款、不能改期。' },
     ],
   },
   footer: {
-    tagline: '每一顆都是手工現做，陪你慶祝每一個重要日子。',
+    tagline: 'Made with love by Kaeden Bryer❤️',
     area: 'Dearborn / Metro Detroit',
     textLabel: '簡訊',
     rights: "Tiffy's Baking",

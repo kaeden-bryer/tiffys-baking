@@ -46,7 +46,14 @@ const t = content[lang];
           t.contact.blocks.map((b) => (
             <div>
               <dt>{b.title}</dt>
-              <dd>{b.body}</dd>
+              <dd>
+                {b.body}
+                {b.link && (
+                  <a class="map-link" href={b.link} target="_blank" rel="noopener">
+                    {b.linkText}
+                  </a>
+                )}
+              </dd>
             </div>
           ))
         }
@@ -156,6 +163,12 @@ const t = content[lang];
   dd {
     margin: 0.35rem 0 0;
     font-size: 0.95rem;
+  }
+
+  .map-link {
+    display: block;
+    margin-top: 0.35rem;
+    text-underline-offset: 3px;
   }
 
   @media (max-width: 480px) {
