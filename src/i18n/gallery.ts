@@ -8,8 +8,7 @@ import strawberryRing from '../assets/cakes/IMG_7573.jpg';
 import grape from '../assets/cakes/IMG_8358.jpg';
 import dragonFruit from '../assets/cakes/IMG_8514.jpg';
 import snowman from '../assets/cakes/IMG_9314.jpg';
-
-// IMG_2757 (character cake) is intentionally left out: copyrighted character.
+import luffy from '../assets/cakes/IMG_2757.jpg';
 
 export const heroImage = strawberryRing;
 export const aboutImage = fig;
@@ -19,6 +18,7 @@ export const gallery: { src: ImageMetadata; en: string; zh: string }[] = [
   { src: snowman, en: "Snowman baby's one-month cake", zh: '雪人寶寶滿月蛋糕' },
   { src: fig, en: 'Fig & berry birthday cake', zh: '無花果莓果生日蛋糕' },
   { src: grape, en: 'Green grape birthday cake', zh: '青葡萄生日蛋糕' },
+  { src: luffy, en: 'Luffy birthday cake', zh: '黑贼王路飞生日蛋糕' },
   { src: godBless, en: '“God Bless” blueberry cake', zh: '藍莓祝福蛋糕' },
   { src: dragonFruit, en: 'Strawberry & dragon fruit cake', zh: '草莓火龍果蛋糕' },
   { src: pinkFruit, en: 'Mixed fruit cake with pink cream', zh: '粉紅鮮果蛋糕' },
