@@ -69,6 +69,19 @@ const year = new Date().getFullYear();
     color: #efe6dc;
   }
 
+  /*
+   * Reveal effect: the footer pins to the bottom of the viewport behind <main>,
+   * so the page slides up to uncover it. Skipped on very short screens, where
+   * the footer could be taller than the viewport.
+   */
+  @media (min-height: 560px) {
+    .footer {
+      position: sticky;
+      bottom: 0;
+      z-index: 0;
+    }
+  }
+
   .footer :global(.wordmark) {
     color: #fff;
   }
@@ -107,6 +120,24 @@ const year = new Date().getFullYear();
 
   .links a:hover {
     border-color: var(--gold-soft);
+  }
+
+  @media (max-width: 480px) {
+    .footer {
+      padding-bottom: calc(2.5rem + env(safe-area-inset-bottom));
+    }
+
+    .links {
+      flex-direction: column;
+      align-items: stretch;
+      max-width: 20rem;
+      margin-inline: auto;
+    }
+
+    .links a {
+      justify-content: center;
+      min-height: 48px;
+    }
   }
 
   .small {

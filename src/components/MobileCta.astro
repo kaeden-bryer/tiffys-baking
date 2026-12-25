@@ -1,0 +1,101 @@
+---
+// Phones only: a floating "Text to Order" button. It appears once the hero
+// buttons scroll away and hides again when another order button (or the
+// footer) is on screen, so there is never a duplicate in view.
+// The sticky footer is always "on screen" (pinned behind <main>), so the end
+// of <main> is watched instead.
+import { content, smsHref, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<a class="mobile-cta btn btn-primary" href={smsHref(t.order.smsBody)} data-mobile-cta tabindex="-1" aria-hidden="true">
+  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+    <path
+      d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linejoin="round"></path>
+  </svg>
+  {t.hero.cta}
+</a>
+
+<style>
+  .mobile-cta {
+    display: none;
+  }
+
+  @media (max-width: 760px) {
+    .mobile-cta {
+      display: inline-flex;
+      position: fixed;
+      left: 50%;
+      bottom: calc(1rem + env(safe-area-inset-bottom));
+      z-index: 9;
+      min-height: 50px;
+      padding-inline: 1.6rem;
+      box-shadow: 0 10px 25px -8px rgb(154 70 85 / 0.55);
+      opacity: 0;
+      pointer-events: none;
+      transform: translate(-50%, 1.5rem);
+      transition:
+        opacity 0.3s ease,
+        transform 0.3s ease;
+    }
+
+    .mobile-cta.is-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, 0);
+    }
+
+    .mobile-cta:hover {
+      transform: translate(-50%, 0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-cta {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const cta = document.querySelector<HTMLElement>('[data-mobile-cta]');
+  // Any element on this list being on screen hides the floating button.
+  const blockers = [...document.querySelectorAll<HTMLElement>('#hero .actions, #order .cta, [data-main-end]')];
+
+  if (cta && blockers.length) {
+    const onScreen = new Set<Element>();
+    let pastHero = false;
+
+    const render = () => {
+      const show = pastHero && onScreen.size === 0;
+      cta.classList.toggle('is-visible', show);
+      cta.setAttribute('aria-hidden', String(!show));
+      cta.tabIndex = show ? 0 : -1;
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+
+        // Only show after the user has scrolled *below* the hero buttons.
+        if (entry.target.matches('#hero .actions')) {
+          pastHero = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+        }
+      }
+      render();
+    });
+
+    blockers.forEach((el) => observer.observe(el));
+  }
+</script>

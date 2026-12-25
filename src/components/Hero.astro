@@ -90,6 +90,8 @@ const t = content[lang];
   }
 
   .visual {
+    position: relative;
+    z-index: 2; /* keep the whole frame above the mouse glow */
     justify-self: center;
     width: min(100%, 520px);
     aspect-ratio: 4 / 5;
@@ -97,6 +99,20 @@ const t = content[lang];
     overflow: hidden;
     box-shadow: var(--shadow);
     border: 6px solid var(--paper);
+  }
+
+  /* Gentle grow on hover (mouse/trackpad only; off for reduced motion) */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .visual {
+      transition:
+        transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
+        box-shadow 0.5s ease;
+    }
+
+    .visual:hover {
+      transform: scale(1.03);
+      box-shadow: 0 18px 40px -14px rgb(74 58 51 / 0.35);
+    }
   }
 
   .visual :global(img) {
@@ -126,22 +142,89 @@ const t = content[lang];
     font-size: 0.75em;
   }
 
+  /*
+   * Single column. .copy dissolves (display: contents) so its children can be
+   * re-ordered around the photo:
+   * title → photo → description → buttons → tagline → booking note
+   */
   @media (max-width: 860px) {
+    .hero {
+      padding-top: 1.75rem;
+    }
+
     .grid {
       grid-template-columns: 1fr;
+      gap: 0;
       text-align: center;
     }
 
-    .lede {
-      margin-inline: auto;
+    .copy {
+      display: contents;
     }
 
-    .actions {
-      justify-content: center;
+    h1 {
+      order: 1;
+      margin-bottom: 1.5rem;
     }
 
     .visual {
-      width: min(100%, 380px);
+      order: 2;
+      width: min(100%, 460px);
+      aspect-ratio: 1 / 1;
+      border-width: 5px;
+    }
+
+    .visual :global(img) {
+      object-position: 50% 62%;
+    }
+
+    .lede {
+      order: 3;
+      margin: 1.75rem auto 1.5rem;
+    }
+
+    .actions {
+      order: 4;
+      justify-content: center;
+    }
+
+    .eyebrow {
+      order: 5;
+      margin: 2rem 0 0;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+    }
+
+    .note {
+      order: 6;
+      margin-top: 0.35rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    h1 {
+      font-size: clamp(2.2rem, 10vw, 2.6rem);
+    }
+
+    .lede {
+      font-size: 1.05rem;
+    }
+
+    /* Two equal, thumb-sized buttons */
+    .actions .btn {
+      flex: 1 1 0;
+      justify-content: center;
+      padding-inline: 1rem;
+      min-height: 48px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem 1rem;
+      padding: 1.1rem 0.25rem;
+      font-size: 0.9rem;
+      text-align: left;
     }
   }
 </style>

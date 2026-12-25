@@ -17,7 +17,7 @@ const ogUrl = new URL(ogImage.src, Astro.site);
 <html lang={t.htmlLang}>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{t.meta.title}</title>
     <meta name="description" content={t.meta.description} />
     <link rel="canonical" href={canonical} />
@@ -90,6 +90,8 @@ const ogUrl = new URL(ogImage.src, Astro.site);
 
   body {
     margin: 0;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
     background: var(--cream);
     color: var(--ink);
     font-family: var(--font-body);
@@ -102,6 +104,12 @@ const ogUrl = new URL(ogImage.src, Astro.site);
     display: block;
     max-width: 100%;
     height: auto;
+  }
+
+  /* Images sit above the mouse glow (z-index 1, see MouseGlow.astro). */
+  main img {
+    position: relative;
+    z-index: 2;
   }
 
   a {
@@ -124,7 +132,7 @@ const ogUrl = new URL(ogImage.src, Astro.site);
   }
 
   .section {
-    padding-block: clamp(4rem, 9vw, 7rem);
+    padding-block: clamp(3.5rem, 9vw, 7rem);
   }
 
   .section-head {

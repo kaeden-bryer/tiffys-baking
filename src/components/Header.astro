@@ -1,5 +1,5 @@
 ---
-import { content, type Lang } from '../i18n/content';
+import { content, smsHref, type Lang } from '../i18n/content';
 import Wordmark from './Wordmark.astro';
 
 interface Props {
@@ -7,23 +7,24 @@ interface Props {
 }
 
 const { lang } = Astro.props;
-const t = content[lang].nav;
+const t = content[lang];
 const home = lang === 'en' ? '/' : '/zh/';
 const otherHome = lang === 'en' ? '/zh/' : '/';
 const links = [
-  ['#gallery', t.gallery],
-  ['#about', t.about],
-  ['#menu', t.menu],
-  ['#order', t.order],
+  ['#gallery', t.nav.gallery],
+  ['#about', t.nav.about],
+  ['#menu', t.nav.menu],
+  ['#order', t.nav.order],
 ];
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container bar">
     <a href={home} class="brand" aria-label="Tiffy's Baking home">
       <Wordmark size="sm" />
     </a>
-    <nav aria-label="Main">
+
+    <nav id="site-nav" class="nav" aria-label="Main">
       <ul>
         {
           links.map(([href, label]) => (
@@ -33,8 +34,16 @@ const links = [
           ))
         }
       </ul>
+      <a class="btn btn-primary nav-cta" href={smsHref(t.order.smsBody)}>{t.hero.cta}</a>
     </nav>
-    <a href={otherHome} class="lang" hreflang={lang === 'en' ? 'zh-Hant' : 'en'}>{t.switchLabel}</a>
+
+    <a href={otherHome} class="lang" hreflang={lang === 'en' ? 'zh-Hant' : 'en'}>{t.nav.switchLabel}</a>
+
+    <button class="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label={t.nav.toggleLabel}>
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
   </div>
 </header>
 
@@ -45,6 +54,7 @@ const links = [
     z-index: 10;
     background: rgb(251 246 238 / 0.88);
     backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-bottom: 1px solid rgb(176 138 79 / 0.18);
   }
 
@@ -68,15 +78,20 @@ const links = [
     padding: 0;
   }
 
-  nav a,
+  .nav a:not(.btn),
   .lang {
     color: var(--ink);
     text-decoration: none;
     font-size: 0.95rem;
   }
 
-  nav a:hover {
+  .nav a:not(.btn):hover {
     color: var(--rose-dark);
+  }
+
+  .nav-cta,
+  .burger {
+    display: none;
   }
 
   .lang {
@@ -90,23 +105,141 @@ const links = [
     border-color: var(--gold);
   }
 
+  /* ---------- Phones & small tablets: hamburger menu ---------- */
   @media (max-width: 760px) {
     .bar {
-      flex-wrap: wrap;
-      row-gap: 0;
-      padding-top: 0.5rem;
+      gap: 0.75rem;
+      min-height: 3.75rem;
     }
 
-    nav {
-      order: 3;
-      width: 100%;
-      overflow-x: auto;
+    .burger {
+      display: grid;
+      place-content: center;
+      gap: 5px;
+      width: 44px;
+      height: 44px;
+      margin-right: -0.5rem;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .burger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      border-radius: 2px;
+      background: currentColor;
+      transition:
+        transform 0.3s cubic-bezier(0.6, 0, 0.2, 1),
+        opacity 0.2s ease;
+    }
+
+    /* Three lines fold into an X */
+    [data-open] .burger span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+
+    [data-open] .burger span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0.2);
+    }
+
+    [data-open] .burger span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Drop-down panel under the bar */
+    .nav {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      padding: 0.5rem 1.25rem 1.5rem;
+      background: var(--cream);
+      border-bottom: 1px solid rgb(176 138 79 / 0.25);
+      box-shadow: 0 20px 30px -20px rgb(74 58 51 / 0.35);
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(-8px);
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s linear 0.25s;
+    }
+
+    [data-open] .nav {
+      visibility: visible;
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 0.25s ease,
+        transform 0.25s ease,
+        visibility 0s;
     }
 
     ul {
-      gap: 1.25rem;
-      padding-block: 0.4rem 0.6rem;
-      white-space: nowrap;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .nav li + li {
+      border-top: 1px solid rgb(176 138 79 / 0.18);
+    }
+
+    .nav a:not(.btn) {
+      display: block;
+      padding: 0.9rem 0.25rem;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+    }
+
+    .nav-cta {
+      display: flex;
+      justify-content: center;
+      margin-top: 1rem;
+    }
+  }
+
+  @media (max-width: 760px) and (prefers-reduced-motion: reduce) {
+    .burger span,
+    .nav,
+    [data-open] .nav {
+      transition: none;
     }
   }
 </style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const burger = header?.querySelector<HTMLButtonElement>('.burger');
+  const nav = header?.querySelector<HTMLElement>('.nav');
+
+  if (header && burger && nav) {
+    const setOpen = (open: boolean) => {
+      header.toggleAttribute('data-open', open);
+      burger.setAttribute('aria-expanded', String(open));
+    };
+    const isOpen = () => header.hasAttribute('data-open');
+
+    burger.addEventListener('click', () => setOpen(!isOpen()));
+
+    // Close after choosing a link, on Escape, on outside tap, or when leaving mobile width.
+    nav.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+    addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        burger.focus();
+      }
+    });
+    document.addEventListener('click', (e) => {
+      if (isOpen() && !header.contains(e.target as Node)) setOpen(false);
+    });
+    matchMedia('(min-width: 761px)').addEventListener('change', (e) => e.matches && setOpen(false));
+  }
+</script>

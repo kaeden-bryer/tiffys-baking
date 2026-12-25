@@ -1,0 +1,109 @@
+---
+// Soft rose glow that follows the cursor and swells with pointer speed.
+// Mouse/trackpad only, and skipped entirely for reduced-motion users.
+---
+
+<div class="mouse-glow" aria-hidden="true" data-mouse-glow></div>
+
+<style>
+  .mouse-glow {
+    --size: 600px; /* base diameter; JS scales it */
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1; /* inside <main>: above text and backgrounds, below images (z-index 2) */
+    width: var(--size);
+    height: var(--size);
+    margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+    border-radius: 50%;
+    pointer-events: none;
+    user-select: none;
+    opacity: 0;
+    mix-blend-mode: multiply;
+    background: radial-gradient(
+      closest-side,
+      rgb(232 150 160 / 0.32) 0%,
+      rgb(232 150 160 / 0.16) 35%,
+      rgb(232 150 160 / 0.05) 65%,
+      transparent 100%
+    );
+    transition: opacity 400ms ease;
+    will-change: transform, opacity;
+  }
+
+  .mouse-glow.is-active {
+    opacity: 1;
+  }
+
+  @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+    .mouse-glow {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const glow = document.querySelector<HTMLElement>('[data-mouse-glow]');
+  const enabled = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+  if (glow) {
+    const MIN = 0.35; // scale of the 600px circle when still (~210px)
+    const MAX = 0.8; // scale when moving fast (~480px)
+    const SPEED_FOR_MAX = 2.5; // px per ms that reaches MAX
+
+    let x = innerWidth / 2;
+    let y = innerHeight / 2;
+    let targetX = x;
+    let targetY = y;
+    let scale = MIN;
+    let targetScale = MIN;
+    let lastTime = 0;
+    let frame = 0;
+
+    const tick = () => {
+      // Ease position and size toward their targets; speed decays back to MIN.
+      x += (targetX - x) * 0.25;
+      y += (targetY - y) * 0.25;
+      targetScale += (MIN - targetScale) * 0.06;
+      scale += (targetScale - scale) * 0.15;
+      glow.style.transform = `translate3d(${x}px, ${y}px, 0) scale(${scale})`;
+
+      const settled = Math.abs(targetX - x) < 0.5 && Math.abs(targetY - y) < 0.5 && Math.abs(scale - MIN) < 0.002;
+      frame = settled ? 0 : requestAnimationFrame(tick);
+    };
+
+    const start = () => {
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || !enabled.matches) return;
+
+      const now = e.timeStamp;
+      const dt = Math.max(now - lastTime, 1);
+      const dist = Math.hypot(e.clientX - targetX, e.clientY - targetY);
+      lastTime = now;
+
+      if (!glow.classList.contains('is-active')) {
+        // First movement: jump straight to the cursor instead of sliding in.
+        x = e.clientX;
+        y = e.clientY;
+        glow.classList.add('is-active');
+      } else {
+        const speed = Math.min(dist / dt, SPEED_FOR_MAX);
+        targetScale = Math.max(targetScale, MIN + (MAX - MIN) * (speed / SPEED_FOR_MAX));
+      }
+
+      targetX = e.clientX;
+      targetY = e.clientY;
+      start();
+    };
+
+    const hide = () => glow.classList.remove('is-active');
+
+    addEventListener('pointermove', onMove, { passive: true });
+    document.documentElement.addEventListener('pointerleave', hide);
+    addEventListener('blur', hide);
+  }
+</script>

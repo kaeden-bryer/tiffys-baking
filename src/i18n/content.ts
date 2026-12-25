@@ -23,6 +23,7 @@ const en = {
     menu: 'Menu',
     order: 'How to Order',
     switchLabel: '中文',
+    toggleLabel: 'Navigation menu',
   },
   hero: {
     eyebrow: 'Handcrafted Cakes · Made with Love',
@@ -154,6 +155,7 @@ const zh: Content = {
     menu: '價目表',
     order: '預約方式',
     switchLabel: 'English',
+    toggleLabel: '導覽選單',
   },
   hero: {
     eyebrow: '手作客製蛋糕 · 用心製作',

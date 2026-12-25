@@ -19,7 +19,7 @@ const t = content[lang].gallery;
       <span class="flourish"></span>
     </div>
 
-    <ul class="grid">
+    <ul class="grid" data-gallery-track>
       {
         gallery.map((item) => (
           <li>
@@ -29,7 +29,7 @@ const t = content[lang].gallery;
                 alt={item[lang]}
                 width={720}
                 widths={[360, 540, 720]}
-                sizes="(max-width: 560px) 92vw, (max-width: 900px) 45vw, 360px"
+                sizes="(max-width: 640px) 80vw, (max-width: 900px) 45vw, 360px"
               />
               <figcaption>{item[lang]}</figcaption>
             </figure>
@@ -37,8 +37,55 @@ const t = content[lang].gallery;
         ))
       }
     </ul>
+
+    <!-- Mobile only: shows which photo is in view; tap to jump. -->
+    <div class="dots" data-gallery-dots>
+      {
+        gallery.map((_, i) => (
+          <button type="button" aria-label={`${i + 1} / ${gallery.length}`} aria-current={i === 0 ? 'true' : undefined} />
+        ))
+      }
+    </div>
   </div>
 </section>
+
+<script>
+  const track = document.querySelector<HTMLElement>('[data-gallery-track]');
+  const dots = [...document.querySelectorAll<HTMLButtonElement>('[data-gallery-dots] button')];
+  const slides = track ? ([...track.children] as HTMLElement[]) : [];
+
+  if (track && slides.length > 1 && dots.length === slides.length) {
+    // Distance between the starts of two neighbouring slides.
+    const step = () => slides[1].offsetLeft - slides[0].offsetLeft;
+
+    let active = -1;
+    const update = () => {
+      const index = Math.min(slides.length - 1, Math.max(0, Math.round(track.scrollLeft / step())));
+      if (index === active) return;
+      active = index;
+      dots.forEach((dot, i) => (i === index ? dot.setAttribute('aria-current', 'true') : dot.removeAttribute('aria-current')));
+    };
+
+    let frame = 0;
+    track.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(update);
+      },
+      { passive: true },
+    );
+
+    dots.forEach((dot, i) =>
+      dot.addEventListener('click', () => {
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollTo({ left: i * step(), behavior: reduce ? 'auto' : 'smooth' });
+      }),
+    );
+
+    update();
+  }
+</script>
 
 <style>
   .grid {
@@ -72,6 +119,7 @@ const t = content[lang].gallery;
 
   figcaption {
     position: absolute;
+    z-index: 3; /* above the image */
     inset: auto 0 0 0;
     padding: 2.5rem 1rem 0.9rem;
     color: #fff;
@@ -79,8 +127,69 @@ const t = content[lang].gallery;
     background: linear-gradient(transparent, rgb(40 28 24 / 0.65));
   }
 
+  .dots {
+    display: none;
+  }
+
+  /* Phones: swipeable carousel instead of a long grid */
+  @media (max-width: 640px) {
+    .grid {
+      display: flex;
+      gap: 0.9rem;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+      /* run edge to edge, past the container padding */
+      margin-inline: -1.25rem;
+      padding: 0.5rem 1.25rem 1.5rem;
+      scroll-padding-inline: 1.25rem;
+    }
+
+    .grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .grid li {
+      flex: 0 0 80%;
+      scroll-snap-align: start;
+    }
+
+    figure:hover :global(img) {
+      transform: none;
+    }
+
+    .dots {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+    }
+
+    /* 8px dot, padded out to a ~24px tap target */
+    .dots button {
+      box-sizing: content-box;
+      width: 8px;
+      height: 8px;
+      padding: 8px 4px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--gold-soft);
+      background-clip: content-box;
+      cursor: pointer;
+      transition:
+        width 0.25s,
+        background-color 0.25s;
+    }
+
+    .dots button[aria-current='true'] {
+      width: 22px;
+      background: var(--rose);
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
-    figure :global(img) {
+    figure :global(img),
+    .dots button {
       transition: none;
     }
   }
