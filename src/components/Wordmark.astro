@@ -1,0 +1,47 @@
+---
+// PLACEHOLDER: text wordmark until the original logo file is available.
+interface Props {
+  size?: 'sm' | 'lg';
+}
+const { size = 'sm' } = Astro.props;
+---
+
+<span class:list={['wordmark', size]}>
+  <span class="name">Tiffy’s</span>
+  <span class="sub">Baking</span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    color: var(--ink);
+  }
+
+  .name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.7rem;
+    letter-spacing: 0.01em;
+  }
+
+  .sub {
+    font-family: var(--font-body);
+    font-size: 0.6rem;
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 0.15rem;
+    padding-left: 0.42em;
+  }
+
+  .lg .name {
+    font-size: 2.6rem;
+  }
+
+  .lg .sub {
+    font-size: 0.75rem;
+  }
+</style>

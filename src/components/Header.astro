@@ -1,0 +1,112 @@
+---
+import { content, type Lang } from '../i18n/content';
+import Wordmark from './Wordmark.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].nav;
+const home = lang === 'en' ? '/' : '/zh/';
+const otherHome = lang === 'en' ? '/zh/' : '/';
+const links = [
+  ['#gallery', t.gallery],
+  ['#about', t.about],
+  ['#menu', t.menu],
+  ['#order', t.order],
+];
+---
+
+<header class="site-header">
+  <div class="container bar">
+    <a href={home} class="brand" aria-label="Tiffy's Baking home">
+      <Wordmark size="sm" />
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        {
+          links.map(([href, label]) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <a href={otherHome} class="lang" hreflang={lang === 'en' ? 'zh-Hant' : 'en'}>{t.switchLabel}</a>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: rgb(251 246 238 / 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgb(176 138 79 / 0.18);
+  }
+
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    min-height: 4.25rem;
+  }
+
+  .brand {
+    text-decoration: none;
+    margin-right: auto;
+  }
+
+  ul {
+    display: flex;
+    gap: 1.75rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  nav a,
+  .lang {
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+  }
+
+  nav a:hover {
+    color: var(--rose-dark);
+  }
+
+  .lang {
+    padding: 0.35rem 0.9rem;
+    border: 1px solid var(--gold-soft);
+    border-radius: 999px;
+    background: var(--paper);
+  }
+
+  .lang:hover {
+    border-color: var(--gold);
+  }
+
+  @media (max-width: 760px) {
+    .bar {
+      flex-wrap: wrap;
+      row-gap: 0;
+      padding-top: 0.5rem;
+    }
+
+    nav {
+      order: 3;
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    ul {
+      gap: 1.25rem;
+      padding-block: 0.4rem 0.6rem;
+      white-space: nowrap;
+    }
+  }
+</style>

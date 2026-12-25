@@ -1,0 +1,160 @@
+---
+import { content, smsHref, PHONE_DISPLAY, type Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<section id="order" class="section order">
+  <div class="container">
+    <div class="section-head">
+      <h2>{t.order.title}</h2>
+      <p>{t.order.lede}</p>
+      <span class="flourish"></span>
+    </div>
+
+    <ol class="steps">
+      {
+        t.order.steps.map((step, i) => (
+          <li>
+            <span class="num" aria-hidden="true">
+              {i + 1}
+            </span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.body}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="cta">
+      <a class="btn btn-primary big" href={smsHref(t.order.smsBody)}>{t.order.cta} · {PHONE_DISPLAY}</a>
+      <p>{t.order.ctaNote}</p>
+      <p class="text-only">{t.contact.textOnly}</p>
+    </div>
+
+    <div id="contact" class="details">
+      <h3 class="details-title">{t.contact.title}</h3>
+      <dl>
+        {
+          t.contact.blocks.map((b) => (
+            <div>
+              <dt>{b.title}</dt>
+              <dd>{b.body}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>
+
+<style>
+  .order {
+    background: linear-gradient(var(--cream), var(--blush) 140%);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+    gap: 1rem;
+  }
+
+  .steps li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    background: var(--paper);
+    border: 1px solid rgb(176 138 79 / 0.25);
+    border-radius: var(--radius);
+  }
+
+  .num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 50%;
+    background: var(--rose);
+    color: #fff;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+  }
+
+  .steps h3 {
+    font-size: 1.3rem;
+  }
+
+  .steps p {
+    margin: 0.25rem 0 0;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .cta {
+    text-align: center;
+    margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .big {
+    font-size: 1.1rem;
+    padding: 1rem 2rem;
+  }
+
+  .cta p {
+    margin: 0.75rem auto 0;
+    max-width: 34rem;
+    font-size: 0.9rem;
+    color: var(--ink-soft);
+  }
+
+  .cta .text-only {
+    color: var(--rose-dark);
+  }
+
+  .details {
+    margin-top: clamp(2.5rem, 6vw, 3.5rem);
+    padding: clamp(1.5rem, 4vw, 2.25rem);
+    background: var(--paper);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .details-title {
+    font-size: 1.75rem;
+    text-align: center;
+  }
+
+  dl {
+    margin: 1.5rem 0 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: 1.5rem 2rem;
+  }
+
+  dt {
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  dd {
+    margin: 0.35rem 0 0;
+    font-size: 0.95rem;
+  }
+</style>

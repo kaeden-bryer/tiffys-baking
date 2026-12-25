@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import { content, type Lang } from '../i18n/content';
+import { gallery } from '../i18n/gallery';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].gallery;
+---
+
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="section-head">
+      <h2>{t.title}</h2>
+      <p>{t.lede}</p>
+      <span class="flourish"></span>
+    </div>
+
+    <ul class="grid">
+      {
+        gallery.map((item) => (
+          <li>
+            <figure>
+              <Image
+                src={item.src}
+                alt={item[lang]}
+                width={720}
+                widths={[360, 540, 720]}
+                sizes="(max-width: 560px) 92vw, (max-width: 900px) 45vw, 360px"
+              />
+              <figcaption>{item[lang]}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  figure {
+    margin: 0;
+    position: relative;
+    border-radius: var(--radius);
+    overflow: hidden;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+
+  figure :global(img) {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  figure:hover :global(img) {
+    transform: scale(1.04);
+  }
+
+  figcaption {
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 2.5rem 1rem 0.9rem;
+    color: #fff;
+    font-size: 0.95rem;
+    background: linear-gradient(transparent, rgb(40 28 24 / 0.65));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    figure :global(img) {
+      transition: none;
+    }
+  }
+</style>

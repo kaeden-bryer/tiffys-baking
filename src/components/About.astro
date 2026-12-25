@@ -1,0 +1,132 @@
+---
+import { Image } from 'astro:assets';
+import { content, type Lang } from '../i18n/content';
+import { aboutImage } from '../i18n/gallery';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang].about;
+---
+
+<section id="about" class="section about">
+  <div class="container grid">
+    <div class="photo" data-cake-slot="about">
+      <Image
+        src={aboutImage}
+        alt={t.imageAlt}
+        width={720}
+        widths={[360, 540, 720]}
+        sizes="(max-width: 860px) 80vw, 420px"
+      />
+    </div>
+
+    <div class="copy">
+      <p class="eyebrow">{t.eyebrow}</p>
+      <h2>{t.title}</h2>
+      <span class="rule"></span>
+      <p class="body">{t.body}</p>
+      <p class="signature">{t.signature}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background: var(--paper);
+    border-block: 1px solid rgb(176 138 79 / 0.18);
+    overflow: hidden;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1fr;
+    align-items: center;
+    gap: clamp(2.5rem, 7vw, 6rem);
+  }
+
+  .photo {
+    position: relative;
+    justify-self: center;
+    width: min(100%, 420px);
+  }
+
+  /* Soft offset frame behind the photo */
+  .photo::before {
+    content: '';
+    position: absolute;
+    inset: 1.25rem -1.25rem -1.25rem 1.25rem;
+    border: 1px solid var(--gold);
+    border-radius: 999px 999px var(--radius) var(--radius);
+  }
+
+  .photo :global(img) {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 40% 55%;
+    border-radius: 999px 999px var(--radius) var(--radius);
+    box-shadow: var(--shadow);
+  }
+
+  .eyebrow {
+    margin: 0 0 1.25rem;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4.5vw, 3.1rem);
+    font-style: italic;
+    font-weight: 500;
+  }
+
+  :lang(zh-Hant) h2 {
+    font-style: normal;
+    line-height: 1.4;
+  }
+
+  .rule {
+    display: block;
+    width: 64px;
+    height: 1px;
+    margin: 1.75rem 0;
+    background: var(--gold);
+  }
+
+  .body {
+    margin: 0;
+    max-width: 28rem;
+    font-size: 1.1rem;
+    color: var(--ink-soft);
+  }
+
+  .signature {
+    margin: 1.5rem 0 0;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.6rem;
+    color: var(--rose-dark);
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .photo {
+      width: min(80%, 340px);
+    }
+
+    .rule,
+    .body {
+      margin-inline: auto;
+    }
+  }
+</style>

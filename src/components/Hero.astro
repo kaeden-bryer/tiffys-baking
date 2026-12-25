@@ -1,0 +1,147 @@
+---
+import { Image } from 'astro:assets';
+import { content, smsHref, type Lang } from '../i18n/content';
+import { heroImage } from '../i18n/gallery';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = content[lang];
+---
+
+<section id="hero" class="hero">
+  <div class="container grid">
+    <div class="copy">
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1>{t.hero.title}</h1>
+      <p class="lede">{t.hero.lede}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={smsHref(t.order.smsBody)}>{t.hero.cta}</a>
+        <a class="btn btn-ghost" href="#menu">{t.hero.secondary}</a>
+      </div>
+      <p class="note">{t.hero.note}</p>
+    </div>
+
+    <!-- Future: the 3D cake canvas takes over this slot. -->
+    <div class="visual" data-cake-slot="hero">
+      <Image
+        src={heroImage}
+        alt={t.hero.imageAlt}
+        width={960}
+        widths={[480, 720, 960, 1280]}
+        sizes="(max-width: 860px) 90vw, 520px"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </div>
+
+  <ul class="container highlights" aria-label="Highlights">
+    {t.highlights.map((h) => <li>{h}</li>)}
+  </ul>
+</section>
+
+<style>
+  .hero {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 6vw, 4.5rem);
+    background:
+      radial-gradient(60rem 30rem at 85% 10%, var(--blush), transparent 70%),
+      var(--cream);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4.5rem);
+  }
+
+  .eyebrow {
+    margin: 0 0 1rem;
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    font-size: clamp(2.6rem, 6.5vw, 4.4rem);
+  }
+
+  .lede {
+    margin: 1.25rem 0 2rem;
+    max-width: 32rem;
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .note {
+    margin: 1.25rem 0 0;
+    font-size: 0.9rem;
+    color: var(--rose-dark);
+  }
+
+  .visual {
+    justify-self: center;
+    width: min(100%, 520px);
+    aspect-ratio: 4 / 5;
+    border-radius: 999px 999px var(--radius) var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    border: 6px solid var(--paper);
+  }
+
+  .visual :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+
+  .highlights {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.6rem 2rem;
+    list-style: none;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding: 1rem 1.5rem;
+    border-block: 1px solid rgb(176 138 79 / 0.3);
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+
+  .highlights li::before {
+    content: '✦';
+    color: var(--gold);
+    margin-right: 0.5rem;
+    font-size: 0.75em;
+  }
+
+  @media (max-width: 860px) {
+    .grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+
+    .lede {
+      margin-inline: auto;
+    }
+
+    .actions {
+      justify-content: center;
+    }
+
+    .visual {
+      width: min(100%, 380px);
+    }
+  }
+</style>

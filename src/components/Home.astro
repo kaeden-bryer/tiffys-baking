@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from './Header.astro';
+import Hero from './Hero.astro';
+import Gallery from './Gallery.astro';
+import About from './About.astro';
+import Menu from './Menu.astro';
+import Order from './Order.astro';
+import Footer from './Footer.astro';
+import type { Lang } from '../i18n/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+---
+
+<Base lang={lang}>
+  <Header lang={lang} />
+  <main>
+    <Hero lang={lang} />
+    <Gallery lang={lang} />
+    <About lang={lang} />
+    <Menu lang={lang} />
+    <Order lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</Base>
