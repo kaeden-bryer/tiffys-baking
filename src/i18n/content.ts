@@ -21,9 +21,9 @@ type InfoBlock = { title: string; body: string; linkText?: string; link?: string
 const en = {
   htmlLang: 'en',
   meta: {
-    title: "Tiffy's Baking | Handcrafted Cakes in Dearborn & Metro Detroit",
+    title: "Tiffy's Baking | Handcrafted Cakes in Dearborn & Nearby Areas",
     description:
-      'Custom fresh cream cakes and Basque cheesecakes, handmade to order with 100% dairy cream, organic eggs and less sugar. Dearborn & Metro Detroit.',
+      'Custom fresh cream cakes and Basque cheesecakes, handmade to order with 100% dairy cream, organic eggs and less sugar. Dearborn & Nearby Areas.',
   },
   nav: {
     gallery: 'Gallery',
@@ -36,7 +36,7 @@ const en = {
   hero: {
     eyebrow: 'Handcrafted Cakes · Made with Love',
     title: 'Custom cakes for every celebration',
-    lede: 'Light, fresh cream cakes and Basque cheesecakes, baked to order in Dearborn & Metro Detroit.',
+    lede: 'Light, fresh cream cakes and Basque cheesecakes, baked to order in Dearborn & Nearby Areas.',
     cta: 'Text to Order',
     secondary: 'See the menu',
     note: 'Book 5–7 days in advance',
@@ -84,8 +84,8 @@ const en = {
         items: ['Strawberry', 'Blueberry', 'Raspberry', 'Mango', 'Grape', 'Taro & Purple Sweet Potato'],
       },
       {
-        label: 'Special fruits (+$10–$15)',
-        items: ['Persimmon', 'Dragon Fruit', 'Longan', 'Lychee', 'Durian'],
+        label: 'Special fruits (+$10)',
+        items: ['Persimmon', 'Dragon Fruit', 'Longan', 'Lychee'],
       },
       { label: 'Cream color', items: ['Red', 'Pink', 'Blue', 'and more'] },
       { label: 'Sweetness', items: ['Light', 'Less sweet', 'Regular'] },
@@ -97,7 +97,7 @@ const en = {
     steps: [
       { title: 'Size', body: '6", 8" or 10" (Basque: 6" or 8" only)' },
       { title: 'Sponge', body: 'Original, black tea, green tea or chocolate' },
-      { title: 'Filling', body: 'Choose 1–2 (special fruit +$10–$15)' },
+      { title: 'Filling', body: 'Choose 1–2 (special fruit +$10)' },
       { title: 'Color & sweetness', body: 'Cream color; light, less sweet or regular' },
       { title: 'Pickup or delivery', body: 'Free Sunday pickup at church, or delivery (see below)' },
       { title: 'Date', body: 'Your target date, 5–7 days out' },
@@ -144,7 +144,7 @@ const en = {
   },
   footer: {
     tagline: 'Made with love by Kaeden Bryer❤️',
-    area: 'Dearborn & Metro Detroit',
+    area: 'Dearborn & Nearby Areas',
     textLabel: 'Text',
     rights: "Tiffy's Baking",
   },
@@ -214,7 +214,7 @@ const zh: Content = {
     options: [
       { label: '蛋糕胚', items: ['原味', '紅茶', '綠茶', '巧克力'] },
       { label: '夾餡（任選 1–2 種）', items: ['草莓', '藍莓', '覆盆子', '芒果', '葡萄', '手作紫薯芋泥'] },
-      { label: '特殊高價水果（+$10–$15）', items: ['甜柿', '火龍果', '龍眼', '荔枝', '榴槤'] },
+      { label: '特殊高價水果（+$10）', items: ['甜柿', '火龍果', '龍眼', '荔枝'] },
       { label: '顏色', items: ['紅色', '粉色', '藍色', '等'] },
       { label: '甜度', items: ['微糖', '減糖', '正常甜'] },
     ],
@@ -225,7 +225,7 @@ const zh: Content = {
     steps: [
       { title: '尺寸', body: '6 吋 / 8 吋 / 10 吋（巴斯克僅 6 吋、8 吋）' },
       { title: '蛋糕胚口味', body: '原味、紅茶、綠茶、巧克力' },
-      { title: '夾餡口味', body: '任選 1–2 種（特殊水果 +$10–$15）' },
+      { title: '夾餡口味', body: '任選 1–2 種（特殊水果 +$10）' },
       { title: '顏色與甜度', body: '顏色；微糖、減糖、正常甜' },
       { title: '取貨方式', body: '週日教會免費取貨，或外送（見下方）' },
       { title: '預計日期', body: '提前 5–7 天確認檔期' },
@@ -263,7 +263,7 @@ const zh: Content = {
   },
   footer: {
     tagline: 'Made with love by Kaeden Bryer❤️',
-    area: 'Dearborn / Metro Detroit',
+    area: 'Dearborn & Nearby Areas',
     textLabel: '簡訊',
     rights: "Tiffy's Baking",
   },
