@@ -25,7 +25,6 @@ export const gallery: { src: ImageMetadata; en: string; zh: string }[] = [
   { src: grape, en: 'Green grape birthday cake', zh: '青葡萄生日蛋糕' },
   { src: luffy, en: 'Luffy birthday cake', zh: '黑贼王路飞生日蛋糕' },
   { src: godBless, en: '“God Bless” blueberry cake', zh: '藍莓祝福蛋糕' },
-  { src: dragonFruit, en: 'Strawberry & dragon fruit cake', zh: '草莓火龍果蛋糕' },
   // { src: pinkFruit, en: 'Mixed fruit cake with pink cream', zh: '粉紅鮮果蛋糕' },
   { src: bible, en: 'Bible cake', zh: '聖經造型蛋糕' },
   { src: strawberryBox, en: 'Strawberry cream cake', zh: '草莓鮮奶油蛋糕' },
