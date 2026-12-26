@@ -2,7 +2,7 @@ import type { ImageMetadata } from 'astro';
 import fig from '../assets/cakes/IMG_1689.jpg';
 import pinkFruit from '../assets/cakes/IMG_1941.jpg';
 import godBless from '../assets/cakes/IMG_1949.jpg';
-import bible from '../assets/cakes/IMG_2033.jpg';
+import bible from '../assets/cakes/bible-cake.jpg';
 import strawberryBox from '../assets/cakes/IMG_2870.jpg';
 import strawberryRing from '../assets/cakes/IMG_7573.jpg';
 import grape from '../assets/cakes/IMG_8358.jpg';
