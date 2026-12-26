@@ -45,6 +45,9 @@ const ogUrl = new URL(ogImage.src, Astro.site);
   <body>
     <slot />
     <script defer src="/_vercel/insights/script.js"></script>
+    <script is:inline>
+      (function(){try{if(location.pathname.indexOf('/stats')===0)return;var r=document.referrer||'';var s='direct';if(r.indexOf('instagram')>-1)s='instagram';else if(r.indexOf('facebook')>-1||r.indexOf('fb.')>-1)s='facebook';else if(r.indexOf('google')>-1)s='google';else if(r)s='other';fetch('https://abacus.jasoncameron.dev/hit/tiffysbaking26/total');fetch('https://abacus.jasoncameron.dev/hit/tiffysbaking26/'+s);}catch(e){}})();
+    </script>
   </body>
 </html>
 

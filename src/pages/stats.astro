@@ -1,0 +1,12 @@
+---
+---
+<html lang="zh-Hant"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Tiffy's Baking 統計</title>
+<style>body{font-family:system-ui,sans-serif;background:#fbf6ee;color:#4a3a33;padding:2rem;text-align:center} .card{background:#fffdf9;border-radius:18px;padding:2rem;max-width:480px;margin:auto;box-shadow:0 10px 30px -12px rgb(74 58 51/.25)} .num{font-size:3rem;font-weight:700;color:#b9606e} table{width:100%;font-size:1.2rem} td{padding:.6rem;text-align:left} td:last-child{text-align:right;font-weight:700} input,button{font-size:1.2rem;padding:.7rem;border-radius:12px} button{background:#b9606e;color:#fff;border:0}</style></head>
+<body><div class="card"><h1>🎂 Tiffy's Baking</h1><p>網站訪客統計（只有你看）</p>
+<div id="gate"><input id="pw" type="password" placeholder="密碼"/><br/><br/><button onclick="openStats()">看統計</button></div>
+<div id="out" style="display:none"><div class="num" id="total">…</div><p>總訪客人次</p>
+<table><tr><td>📸 Instagram</td><td id="instagram">…</td></tr><tr><td>📘 Facebook</td><td id="facebook">…</td></tr><tr><td>🔍 Google</td><td id="google">…</td></tr><tr><td>🔗 直接進來</td><td id="direct">…</td></tr><tr><td>🌐 其他</td><td id="other">…</td></tr></table></div></div>
+<script is:inline>
+async function get(k){try{let r=await fetch('https://abacus.jasoncameron.dev/info/tiffysbaking26/'+k);let d=await r.json();return d.value||0}catch(e){return 0}}
+async function openStats(){if(document.getElementById('pw').value!=='tiffy2026'){alert('密碼不對');return}document.getElementById('gate').style.display='none';document.getElementById('out').style.display='block';for(let k of ['total','instagram','facebook','google','direct','other']){document.getElementById(k).textContent=await get(k)}}
+</script></body></html>
