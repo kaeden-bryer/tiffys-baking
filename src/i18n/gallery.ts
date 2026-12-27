@@ -7,7 +7,7 @@ import doubleTaro from '../assets/cakes/double-taro.jpg';
 import strawberryRing from '../assets/cakes/IMG_7573.jpg';
 import grape from '../assets/cakes/green-grape.jpg';
 import dragonFruit from '../assets/cakes/IMG_8514.jpg';
-import snowman from '../assets/cakes/IMG_9314.jpg';
+import snowman from '../assets/cakes/one-month.jpg';
 import luffy from '../assets/cakes/IMG_2757.jpg';
 import redVelvet from '../assets/cakes/red-velvet.jpg';
 import mangoMousse from '../assets/cakes/mango-mousse-styled.jpg';
