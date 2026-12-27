@@ -124,7 +124,7 @@ const en = {
     blocks: <InfoBlock[]>[
       {
         title: 'Delivery',
-        body: 'Within 3 miles: free · 4–6 miles: $6 · 7–10 miles: $10 · Over 10 miles: please ask',
+        body: 'Within 3 miles: free · 4–8 miles: $6 · 9–12 miles: $10 · Over 12 miles: please ask',
       },
       {
         title: 'Payment',
@@ -244,7 +244,7 @@ const zh: Content = {
     title: '外送與付款',
     textOnly: '僅接受簡訊，不接聽來電。如需電話溝通，請先簡訊說明並留號碼，我們會主動回電。',
     blocks: [
-      { title: '外送', body: '3 英里內免費 · 4–6 英里 $6 · 7–10 英里 $10 · 10 英里以上再議' },
+      { title: '外送', body: '3 英里內免費 · 4–8 英里 $6 · 9–12 英里 $10 · 12 英里以上再議' },
       { title: '付款', body: `Zelle 轉帳至 ${PHONE_DISPLAY}，收到付款後正式排單製作。` },
       { title: '改期與退款', body: '提前 4 天可改期一次；4 天內恕不退款、不能改期。' },
     ],
