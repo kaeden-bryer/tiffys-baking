@@ -115,7 +115,7 @@ const en = {
       '5. Delivery address:',
       '6. Date:',
       '7. Occasion:',
-      '8. Special notes:',
+      '8. Special notes (message on cake, topper, allergies):',
     ].join('\n'),
   },
   contact: {
@@ -221,7 +221,7 @@ const zh: Content = {
       { title: '蛋糕胚口味', body: '原味、紅茶、綠茶、巧克力' },
       { title: '夾餡口味', body: '任選 1–2 種（特殊水果 +$10）' },
       { title: '顏色與甜度', body: '顏色；微糖、減糖、正常甜' },
-      { title: '取貨方式', body: '週日教會免費取貨，或外送（見下方）' },
+      { title: '外送方式', body: '外送（見下方）' },
       { title: '預計日期', body: '提前 5–7 天確認檔期' },
       { title: '慶祝場合', body: '生日、寶寶滿月、節慶、其他' },
       { title: '特別附註', body: '蛋糕上寫的字、插牌、過敏等' },
@@ -237,7 +237,7 @@ const zh: Content = {
       '5. 外送地址：',
       '6. 預計日期：',
       '7. 慶祝場合：',
-      '8. 特別附註：',
+      '8. 特別附註（蛋糕上寫的字、插牌、過敏等）：',
     ].join('\n'),
   },
   contact: {
