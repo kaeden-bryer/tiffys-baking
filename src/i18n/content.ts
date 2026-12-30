@@ -78,7 +78,7 @@ const en = {
       },
     ],
     options: [
-      { label: 'Sponge', items: ['Original', 'Black Tea', 'Green Tea', 'Chocolate'] },
+      { label: 'Sponge', items: ['Original', 'Black Tea', 'Green Tea', 'Matcha', 'Chocolate'] },
       {
         label: 'Filling (pick 1–2)',
         items: ['Strawberry', 'Blueberry', 'Raspberry', 'Mango', 'Grape', 'Taro & Purple Sweet Potato'],
@@ -96,7 +96,7 @@ const en = {
     lede: 'Text us these 8 things at least 5–7 days ahead.',
     steps: [
       { title: 'Size', body: '6", 8" or 10" (Basque: 6" or 8" only)' },
-      { title: 'Sponge', body: 'Original, black tea, green tea or chocolate' },
+      { title: 'Sponge', body: 'Original, black tea, green tea, matcha or chocolate' },
       { title: 'Filling', body: 'Choose 1–2 (special fruit +$10)' },
       { title: 'Color & sweetness', body: 'Cream color; light, less sweet or regular' },
       { title: 'Delivery', body: 'Delivery (see below)' },
@@ -206,7 +206,7 @@ const zh: Content = {
       },
     ],
     options: [
-      { label: '蛋糕胚', items: ['原味', '紅茶', '綠茶', '巧克力'] },
+      { label: '蛋糕胚', items: ['原味', '紅茶', '綠茶', '抹茶', '巧克力'] },
       { label: '夾餡（任選 1–2 種）', items: ['草莓', '藍莓', '覆盆子', '芒果', '葡萄', '手作紫薯芋泥'] },
       { label: '特殊高價水果（+$10）', items: ['甜柿', '火龍果', '龍眼', '荔枝'] },
       { label: '顏色', items: ['紅色', '粉色', '藍色', '等'] },
@@ -218,7 +218,7 @@ const zh: Content = {
     lede: '請至少提前 5–7 天，簡訊告訴我們以下 8 項：',
     steps: [
       { title: '尺寸', body: '6 吋 / 8 吋 / 10 吋（巴斯克僅 6 吋、8 吋）' },
-      { title: '蛋糕胚口味', body: '原味、紅茶、綠茶、巧克力' },
+      { title: '蛋糕胚口味', body: '原味、紅茶、綠茶、抹茶、巧克力' },
       { title: '夾餡口味', body: '任選 1–2 種（特殊水果 +$10）' },
       { title: '顏色與甜度', body: '顏色；微糖、減糖、正常甜' },
       { title: '外送方式', body: '外送（見下方）' },
