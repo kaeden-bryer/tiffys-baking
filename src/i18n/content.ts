@@ -2,7 +2,7 @@
 // Business details (phone, prices, policies) come from Tiffy's order flyers.
 
 export const PHONE_DISPLAY = '313-312-3418';
-export const PHONE_E164 = '+13133123418';
+export const ORDER_EMAIL = 'tephychin@gmail.com';
 export const INSTAGRAM_URL = 'https://www.instagram.com/tiffys.baking/';
 export const INSTAGRAM_HANDLE = '@tiffys.baking';
 export const FACEBOOK_URL = 'https://www.facebook.com/profile.php?id=61597627196707';
@@ -37,7 +37,7 @@ const en = {
     eyebrow: 'Handcrafted Cakes · Made with Love',
     title: 'Custom cakes for every celebration',
     lede: 'Light, fresh cream cakes and Basque cheesecakes, baked to order in Dearborn & Nearby Areas.',
-    cta: 'Text to Order',
+    cta: 'Email to Order',
     secondary: 'See the menu',
     note: 'Book 5–7 days in advance',
     imageAlt: 'Fresh cream cake topped with strawberries and blueberries, ringed with sliced strawberries',
@@ -57,7 +57,7 @@ const en = {
   },
   menu: {
     title: 'Menu & Prices',
-    lede: 'All prices in USD. Custom designs are welcome: text us for a quote.',
+    lede: 'All prices in USD. Custom designs are welcome: email us for a quote.',
     cakes: [
       {
         name: 'Fresh Cream Cake',
@@ -93,7 +93,7 @@ const en = {
   },
   order: {
     title: 'How to Order',
-    lede: 'Text us these 8 things at least 5–7 days ahead.',
+    lede: 'Email us these 8 things at least 5–7 days ahead.',
     steps: [
       { title: 'Size', body: '6", 8" or 10" (Basque: 6" or 8" only)' },
       { title: 'Sponge', body: 'Original, black tea, green tea, matcha or chocolate' },
@@ -104,9 +104,9 @@ const en = {
       { title: 'Occasion', body: "Birthday, baby's one-month, holiday, other" },
       { title: 'Special notes', body: 'Message on cake, topper, allergies' },
     ],
-    cta: 'Text to Order',
-    ctaNote: 'Opens your messaging app with the 8 questions filled in.',
-    smsBody: [
+    cta: 'Email to Order',
+    ctaNote: 'Opens your email app with the 8 questions filled in.',
+    emailBody: [
       "Hi Tiffy's Baking! I'd like to order a cake.",
       '1. Size:',
       '2. Sponge:',
@@ -120,7 +120,7 @@ const en = {
   },
   contact: {
     title: 'Delivery & Payment',
-    textOnly: 'Text only, please. For a phone call, text us your number and we will call you back.',
+    textOnly: 'Email orders please. If you need a phone call, leave your number in your email and we will call you back.',
     blocks: <InfoBlock[]>[
       {
         title: 'Delivery',
@@ -139,7 +139,7 @@ const en = {
   footer: {
     tagline: 'Made with love by Kaeden Bryer❤️',
     area: 'Dearborn & Nearby Areas',
-    textLabel: 'Text',
+    textLabel: 'Email',
     rights: "Tiffy's Baking",
   },
 };
@@ -165,7 +165,7 @@ const zh: Content = {
     eyebrow: '手作客製蛋糕 · 用心製作',
     title: '陪你慶祝每一個重要日子',
     lede: '清爽不膩的鮮果奶油蛋糕與巴斯克起司蛋糕，Dearborn / 底特律地區接受預約。',
-    cta: '簡訊預約',
+    cta: 'Email 預約',
     secondary: '查看價目表',
     note: '請提前 5–7 天預約',
     imageAlt: '草莓藍莓鮮奶油蛋糕，側邊圍繞草莓切片',
@@ -185,7 +185,7 @@ const zh: Content = {
   },
   menu: {
     title: '價目表',
-    lede: '價格以美元計。歡迎客製造型，請簡訊詢價。',
+    lede: '價格以美元計。歡迎客製造型，請 Email 詢價。',
     cakes: [
       {
         name: '鮮果奶油蛋糕',
@@ -215,7 +215,7 @@ const zh: Content = {
   },
   order: {
     title: '輕鬆預約 8 步驟',
-    lede: '請至少提前 5–7 天，簡訊告訴我們以下 8 項：',
+    lede: '請至少提前 5–7 天，Email 告訴我們以下 8 項：',
     steps: [
       { title: '尺寸', body: '6 吋 / 8 吋 / 10 吋（巴斯克僅 6 吋、8 吋）' },
       { title: '蛋糕胚口味', body: '原味、紅茶、綠茶、抹茶、巧克力' },
@@ -226,9 +226,9 @@ const zh: Content = {
       { title: '慶祝場合', body: '生日、寶寶滿月、節慶、其他' },
       { title: '特別附註', body: '蛋糕上寫的字、插牌、過敏等' },
     ],
-    cta: '簡訊預約',
-    ctaNote: '點擊後會開啟簡訊，並預先填好 8 個問題。',
-    smsBody: [
+    cta: 'Email 預約',
+    ctaNote: '點擊後會開啟 Email，並預先填好 8 個問題。',
+    emailBody: [
       "您好 Tiffy's Baking！我想預訂蛋糕。",
       '1. 尺寸：',
       '2. 蛋糕胚口味：',
@@ -242,7 +242,7 @@ const zh: Content = {
   },
   contact: {
     title: '外送與付款',
-    textOnly: '僅接受簡訊，不接聽來電。如需電話溝通，請先簡訊說明並留號碼，我們會主動回電。',
+    textOnly: '請以 Email 預約。如需電話溝通，請在 Email 留下號碼，我們會主動回電。',
     blocks: [
       { title: '外送', body: '3 英里內免費 · 4–8 英里 $6 · 9–12 英里 $10 · 12 英里以上再議' },
       { title: '付款', body: `Zelle 轉帳至 ${PHONE_DISPLAY}，收到付款後正式排單製作。` },
@@ -252,14 +252,14 @@ const zh: Content = {
   footer: {
     tagline: 'Made with love by Kaeden Bryer❤️',
     area: 'Dearborn & Nearby Areas',
-    textLabel: '簡訊',
+    textLabel: 'Email',
     rights: "Tiffy's Baking",
   },
 };
 
 export const content: Record<Lang, Content> = { en, zh };
 
-export function smsHref(body: string) {
-  // `?&body=` is understood by both iOS and Android messaging apps.
-  return `sms:${PHONE_E164}?&body=${encodeURIComponent(body)}`;
+export function emailHref(body: string) {
+  const subject = encodeURIComponent("Cake order — Tiffy's Baking");
+  return `mailto:${ORDER_EMAIL}?subject=${subject}&body=${encodeURIComponent(body)}`;
 }

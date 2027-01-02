@@ -1,5 +1,5 @@
 ---
-import { content, smsHref, type Lang } from '../i18n/content';
+import { content, emailHref, type Lang } from '../i18n/content';
 import Wordmark from './Wordmark.astro';
 
 interface Props {
@@ -34,7 +34,7 @@ const links = [
           ))
         }
       </ul>
-      <a class="btn btn-primary nav-cta" href={smsHref(t.order.smsBody)}>{t.hero.cta}</a>
+      <a class="btn btn-primary nav-cta" href={emailHref(t.order.emailBody)}>{t.hero.cta}</a>
     </nav>
 
     <a href={otherHome} class="lang" hreflang={lang === 'en' ? 'zh-Hant' : 'en'}>{t.nav.switchLabel}</a>

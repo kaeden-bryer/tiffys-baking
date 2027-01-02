@@ -1,5 +1,5 @@
 ---
-import { content, smsHref, PHONE_DISPLAY, type Lang } from '../i18n/content';
+import { content, emailHref, ORDER_EMAIL, type Lang } from '../i18n/content';
 
 interface Props {
   lang: Lang;
@@ -34,7 +34,7 @@ const t = content[lang];
     </ol>
 
     <div class="cta">
-      <a class="btn btn-primary big" href={smsHref(t.order.smsBody)}>{t.order.cta} · {PHONE_DISPLAY}</a>
+      <a class="btn btn-primary big" href={emailHref(t.order.emailBody)}>{t.order.cta} · {ORDER_EMAIL}</a>
       <p>{t.order.ctaNote}</p>
       <p class="text-only">{t.contact.textOnly}</p>
     </div>

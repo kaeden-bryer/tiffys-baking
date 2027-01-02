@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { content, smsHref, type Lang } from '../i18n/content';
+import { content, emailHref, type Lang } from '../i18n/content';
 import { heroImage } from '../i18n/gallery';
 
 interface Props {
@@ -18,7 +18,7 @@ const t = content[lang];
       <h1>{t.hero.title}</h1>
       <p class="lede">{t.hero.lede}</p>
       <div class="actions">
-        <a class="btn btn-primary" href={smsHref(t.order.smsBody)}>{t.hero.cta}</a>
+        <a class="btn btn-primary" href={emailHref(t.order.emailBody)}>{t.hero.cta}</a>
         <a class="btn btn-ghost" href="#menu">{t.hero.secondary}</a>
       </div>
       <p class="note">{t.hero.note}</p>

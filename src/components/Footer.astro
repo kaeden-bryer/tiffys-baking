@@ -1,5 +1,5 @@
 ---
-import { content, smsHref, PHONE_DISPLAY, INSTAGRAM_URL, INSTAGRAM_HANDLE, FACEBOOK_URL, FACEBOOK_HANDLE, type Lang } from '../i18n/content';
+import { content, emailHref, ORDER_EMAIL, INSTAGRAM_URL, INSTAGRAM_HANDLE, FACEBOOK_URL, FACEBOOK_HANDLE, type Lang } from '../i18n/content';
 import Wordmark from './Wordmark.astro';
 
 interface Props {
@@ -43,16 +43,16 @@ const year = new Date().getFullYear();
         )
       }
       <li>
-        <a href={smsHref(t.order.smsBody)}>
+        <a href={emailHref(t.order.emailBody)}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
             <path
-              d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-4 3.5V17H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"
+              d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm1.5 1L12 12l7.5-5"
               fill="none"
               stroke="currentColor"
               stroke-width="1.8"
               stroke-linejoin="round"></path>
           </svg>
-          <span>{t.footer.textLabel} {PHONE_DISPLAY}</span>
+          <span>{t.footer.textLabel} {ORDER_EMAIL}</span>
         </a>
       </li>
     </ul>
