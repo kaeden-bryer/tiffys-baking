@@ -1,5 +1,5 @@
 ---
-import { content, emailHref, ORDER_EMAIL, type Lang } from '../i18n/content';
+import { content, emailHref, smsHref, ORDER_EMAIL, PHONE_DISPLAY, type Lang } from '../i18n/content';
 
 interface Props {
   lang: Lang;
@@ -34,7 +34,10 @@ const t = content[lang];
     </ol>
 
     <div class="cta">
-      <a class="btn btn-primary big" href={emailHref(t.order.emailBody)}>{t.order.cta} · {ORDER_EMAIL}</a>
+      <div class="cta-buttons">
+        <a class="btn btn-primary big" href={emailHref(t.order.emailBody)}>{t.order.cta} · {ORDER_EMAIL}</a>
+        <a class="btn btn-ghost big" href={smsHref(t.order.emailBody)}>{t.order.textCta} · {PHONE_DISPLAY}</a>
+      </div>
       <p>{t.order.ctaNote}</p>
       <p class="text-only">{t.contact.textOnly}</p>
     </div>
@@ -114,6 +117,13 @@ const t = content[lang];
   .cta {
     text-align: center;
     margin-top: clamp(2.5rem, 6vw, 3.5rem);
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
   }
 
   .big {

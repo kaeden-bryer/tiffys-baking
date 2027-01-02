@@ -1,10 +1,10 @@
 ---
-// Phones only: a floating "Email to Order" button. It appears once the hero
+// Phones only: floating "Email to Order" / "Text to Order" buttons. It appears once the hero
 // buttons scroll away and hides again when another order button (or the
 // footer) is on screen, so there is never a duplicate in view.
 // The sticky footer is always "on screen" (pinned behind <main>), so the end
 // of <main> is watched instead.
-import { content, emailHref, type Lang } from '../i18n/content';
+import { content, emailHref, smsHref, type Lang } from '../i18n/content';
 
 interface Props {
   lang: Lang;
@@ -14,17 +14,10 @@ const { lang } = Astro.props;
 const t = content[lang];
 ---
 
-<a class="mobile-cta btn btn-primary" href={emailHref(t.order.emailBody)} data-mobile-cta tabindex="-1" aria-hidden="true">
-  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-    <path
-      d="M3 6h18a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zm1.5 1L12 12l7.5-5"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linejoin="round"></path>
-  </svg>
-  {t.hero.cta}
-</a>
+<div class="mobile-cta" data-mobile-cta aria-hidden="true">
+  <a class="btn btn-primary" href={emailHref(t.order.emailBody)} tabindex="-1">{t.hero.cta}</a>
+  <a class="btn btn-primary" href={smsHref(t.order.emailBody)} tabindex="-1">{t.hero.textCta}</a>
+</div>
 
 <style>
   .mobile-cta {
@@ -33,14 +26,13 @@ const t = content[lang];
 
   @media (max-width: 760px) {
     .mobile-cta {
-      display: inline-flex;
+      display: flex;
+      gap: 0.5rem;
       position: fixed;
       left: 50%;
       bottom: calc(1rem + env(safe-area-inset-bottom));
       z-index: 9;
-      min-height: 50px;
-      padding-inline: 1.6rem;
-      box-shadow: 0 10px 25px -8px rgb(154 70 85 / 0.55);
+      width: min(92vw, 26rem);
       opacity: 0;
       pointer-events: none;
       transform: translate(-50%, 1.5rem);
@@ -55,8 +47,12 @@ const t = content[lang];
       transform: translate(-50%, 0);
     }
 
-    .mobile-cta:hover {
-      transform: translate(-50%, 0);
+    .mobile-cta a {
+      flex: 1 1 0;
+      justify-content: center;
+      min-height: 50px;
+      padding-inline: 0.75rem;
+      box-shadow: 0 10px 25px -8px rgb(154 70 85 / 0.55);
     }
   }
 
@@ -80,7 +76,7 @@ const t = content[lang];
       const show = pastHero && onScreen.size === 0;
       cta.classList.toggle('is-visible', show);
       cta.setAttribute('aria-hidden', String(!show));
-      cta.tabIndex = show ? 0 : -1;
+      cta.querySelectorAll('a').forEach((a) => (a.tabIndex = show ? 0 : -1));
     };
 
     const observer = new IntersectionObserver((entries) => {
